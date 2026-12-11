@@ -5,10 +5,11 @@ header('Access-Control-Allow-Methods: GET');
 header('Access-Control-Allow-Headers: Content-Type');
 
 // Configurações do banco de dados
-$host = 'srv1844.hstgr.io';
-$dbname = 'u492577848_react';
-$username = 'u492577848_react';
-$password = 'Kellys0n_123';
+require_once __DIR__ . '/config.php';
+$host = getConfig('DB_HOST');
+$dbname = getConfig('DB_NAME');
+$username = getConfig('DB_USER');
+$password = getConfig('DB_PASS');
 
 try {
     $pdo = new PDO("mysql:host=$host;dbname=$dbname", $username, $password);
